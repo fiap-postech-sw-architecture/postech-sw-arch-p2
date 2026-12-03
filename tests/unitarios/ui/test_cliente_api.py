@@ -232,7 +232,7 @@ def test_login_salva_sessao_e_decodifica_papel(store: StateStore) -> None:
     payload_b64 = "eyJlbWFpbCI6ImFAYiIsInBhcGVsIjoiYWRtaW4ifQ"
     # header {"alg":"HS256","typ":"JWT"} valido: pyjwt parseia o header
     # mesmo com verify_signature=False; a assinatura pode ser fake.
-    fake_jwt = f"{_HEADER_B64}.{payload_b64}.yyy"
+    fake_jwt = f"{_HEADER_B64}.{payload_b64}.AAAA"
 
     def handler(request: httpx.Request) -> httpx.Response:
         return httpx.Response(
@@ -265,7 +265,7 @@ def test_logout_limpa_sessao_mesmo_se_backend_falhar(store: StateStore) -> None:
 def test_login_sem_papel_no_jwt_levanta_nao_autenticado(store: StateStore) -> None:
     # Payload sem "papel": {"email":"a@b"} -> base64 urlsafe sem padding.
     payload_b64 = "eyJlbWFpbCI6ImFAYiJ9"
-    fake_jwt = f"{_HEADER_B64}.{payload_b64}.yyy"
+    fake_jwt = f"{_HEADER_B64}.{payload_b64}.AAAA"
 
     def handler(request: httpx.Request) -> httpx.Response:
         return httpx.Response(

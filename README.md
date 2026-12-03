@@ -8,7 +8,7 @@
   <a href="https://github.com/fiap-postech-sw-architecture/postech-sw-arch-p2/actions/workflows/ci.yml"><img src="https://github.com/fiap-postech-sw-architecture/postech-sw-arch-p2/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/fiap-postech-sw-architecture/postech-sw-arch-p2/actions/workflows/cd.yml"><img src="https://github.com/fiap-postech-sw-architecture/postech-sw-arch-p2/actions/workflows/cd.yml/badge.svg" alt="CD"></a>
   <img src="https://img.shields.io/badge/coverage-%E2%89%A595%25-brightgreen" alt="coverage >= 95%">
-  <img src="https://img.shields.io/badge/python-3.14%2B-blue" alt="Python 3.14+">
+  <img src="https://img.shields.io/badge/python-3.15%2B-blue" alt="Python 3.15+">
   <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json" alt="Ruff"></a>
   <img src="https://img.shields.io/badge/mypy-checked-2a6db2" alt="mypy checked">
   <img src="https://img.shields.io/badge/architecture-Clean%20%C2%B7%20import--linter-success" alt="Clean Architecture (import-linter)">
@@ -101,7 +101,7 @@ A aplicação é um monolito modular: cada contexto delimitado segue as camadas 
 > **Setup do zero?** Guias passo a passo por plataforma:
 > [**Windows**](docs/setup/windows.md) - [**macOS**](docs/setup/macos.md) - [**Linux**](docs/setup/linux.md)
 
-Pré-requisitos para quem já tem o ambiente pronto: Python 3.14+ (exigido pelo `pyproject.toml`), [uv](https://docs.astral.sh/uv/) ([ADR-014](docs/arquitetura/adr/014-gerenciador-pacotes-uv.md)), Docker 24+ com Compose v2 e Git.
+Pré-requisitos para quem já tem o ambiente pronto: Python 3.15+ (exigido pelo `pyproject.toml`), [uv](https://docs.astral.sh/uv/) ([ADR-014](docs/arquitetura/adr/014-gerenciador-pacotes-uv.md)), Docker 24+ com Compose v2 e Git.
 
 ```bash
 git clone https://github.com/fiap-postech-sw-architecture/postech-sw-arch-p2.git
@@ -284,7 +284,7 @@ Mapa completo variável → ConfigMap/Secret no cluster: [RFC-002 §6](docs/arqu
 
 ## Stack
 
-- **Linguagem**: Python 3.14
+- **Linguagem**: Python 3.15
 - **Framework**: FastAPI
 - **Banco de dados**: PostgreSQL 16
 - **ORM**: SQLAlchemy 2.0 (mapeamento imperativo)

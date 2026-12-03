@@ -5,10 +5,10 @@
 Guia passo a passo para preparar uma máquina Linux do zero até rodar o projeto. Tempo estimado: 20-40 min com download da rede.
 
 - **Fase 1** (~15 min): clone-ready -- build essentials, GitHub CLI, Docker Engine.
-- **Fase 2** (~5 min): dev-ready -- uv, Python 3.14 (opcional, uv resolve).
+- **Fase 2** (~5 min): dev-ready -- uv, Python 3.15 (opcional, uv resolve).
 - **Fase 3** (opcional): Selenium para testes E2E.
 
-> Stack do projeto: Python 3.14 - FastAPI - SQLAlchemy 2 - PostgreSQL 16 - Alembic - uv - Docker Compose v2 - pytest - ruff - mypy.
+> Stack do projeto: Python 3.15 - FastAPI - SQLAlchemy 2 - PostgreSQL 16 - Alembic - uv - Docker Compose v2 - pytest - ruff - mypy.
 
 > Os comandos são para **Ubuntu 22.04+ / Debian 12+** (apt). Para Fedora/RHEL/Arch, ajuste o gerenciador (`dnf`/`pacman`) e o nome dos pacotes -- a estrutura é idêntica.
 
@@ -303,7 +303,7 @@ Tudo respondendo sem erro = pronto para a fase 2.
 uv é o gerenciador escolhido pelo projeto ([ADR-014](../arquitetura/adr/014-gerenciador-pacotes-uv.md)). Vantagens vs `pip + venv`:
 
 - Lock file determinístico (`uv.lock`) com hashes SHA-256.
-- Gerencia o próprio Python: `uv sync` baixa o Python 3.14 automaticamente.
+- Gerencia o próprio Python: `uv sync` baixa o Python 3.15 automaticamente.
 - 10-100x mais rápido que pip.
 - `uv run <cmd>` executa no venv sem `activate`.
 
@@ -354,13 +354,13 @@ uv --version
 
 ---
 
-## 5. Python 3.14 (opcional)
+## 5. Python 3.15 (opcional)
 
 ### Por que talvez você não precise
 
-`pyproject.toml` exige `requires-python = ">=3.12"`. Se você já instalou o `uv`, `uv sync` baixa o Python 3.14 automaticamente em `~/.local/share/uv/python` -- sem precisar mexer no sistema. **Esta é a forma recomendada.**
+`pyproject.toml` exige `requires-python = ">=3.15"`. Se você já instalou o `uv`, `uv sync` baixa o Python 3.15 automaticamente em `~/.local/share/uv/python` -- sem precisar mexer no sistema. **Esta é a forma recomendada.**
 
-Instale no sistema **só se** quiser usar `python3.12` direto (fora do `uv run ...`).
+Instale no sistema **só se** quiser usar `python3.15` direto (fora do `uv run ...`).
 
 ### Verificação via uv (recomendado)
 
@@ -370,40 +370,17 @@ Após rodar `uv sync` no projeto:
 uv python list --only-installed
 ```
 
-Deve listar uma instalação 3.12 baixada pelo uv.
+Deve listar uma instalação 3.15 baixada pelo uv.
 
-### Instalação do sistema (opcional, Ubuntu 22.04)
+### Instalação do sistema (opcional)
 
-Ubuntu 22.04 traz Python 3.10 default. Para ter o 3.12 do sistema, use o PPA deadsnakes:
-
-```bash
-sudo add-apt-repository ppa:deadsnakes/ppa
-sudo apt update
-sudo apt install -y python3.12 python3.12-venv python3.12-dev
-```
-
-### Instalação do sistema (Ubuntu 24.04+)
-
-Já vem com 3.12:
-
-```bash
-sudo apt install -y python3.12 python3.12-venv python3.12-dev
-```
-
-### Instalação (Fedora 39+)
-
-```bash
-sudo dnf install -y python3.12
-```
-
-### Instalação (Arch)
-
-Sempre rolling -- já tem o Python mais recente. Pode usar `python` direto se for >=3.12.
+Se a sua distribuição oferecer Python 3.15, instale o pacote pelo gerenciador
+da distribuição. Caso contrário, use `uv python install 3.15`.
 
 ### Verificação
 
 ```bash
-python3.12 --version
+python3.15 --version
 ```
 
 ---
