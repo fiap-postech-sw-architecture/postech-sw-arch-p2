@@ -36,13 +36,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      # Paridade com ci.yml: setup-uv instala uv + Python 3.14 e cacheia o
+      # Paridade com ci.yml: setup-uv instala uv + Python 3.15 e cacheia o
       # ambiente pelo uv.lock. O par antigo (setup-python + `pip install uv`)
       # nao cacheava nada e flutuava na versao do uv.
       - name: Setup uv
         uses: astral-sh/setup-uv@v7
         with:
-          python-version: "3.14"
+          python-version: "3.15"
           enable-cache: true
           cache-dependency-glob: "uv.lock"
 

@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-# Imagem base com Python 3.14 + uv pre-instalado (Astral oficial).
+# Usa a mesma imagem Python no builder e no runtime para preservar a ABI do venv.
 # Ver ADR-014 para justificativa da escolha do uv como gerenciador.
 # builder e runtime DEVEM usar a MESMA minor do Python: o venv copiado
 # (--from=builder) carrega bytecode/wheels compilados para a versao do builder,
@@ -7,7 +7,10 @@
 # base image. Os TRES (`.python-version`, builder e runtime) sobem juntos. O
 # bloqueio do 3.14 caiu quando o NiceGUI 3 removeu a dep `vbuild` (que usava o
 # `pkgutil.find_loader`, removido no 3.14).
-FROM ghcr.io/astral-sh/uv:0.9-python3.14-bookworm-slim AS builder
+FROM python:3.15-slim AS python-base
+
+FROM python-base AS builder
+COPY --from=ghcr.io/astral-sh/uv:0.13.12 /uv /usr/local/bin/uv
 
 ENV UV_LINK_MODE=copy \
     UV_COMPILE_BYTECODE=1 \
@@ -34,7 +37,15 @@ COPY . .
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev --extra otel
 
-FROM python:3.14-slim AS runtime
+FROM python-base AS runtime
+
+# As dependências já estão no venv. O pip de sistema e sua cópia em
+# ensurepip trazem bibliotecas vendorizadas desnecessárias no runtime.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends --only-upgrade libzstd1 \
+    && rm -rf /var/lib/apt/lists/* \
+    && python -m pip uninstall --yes pip \
+    && rm -rf /usr/local/lib/python3.15/ensurepip
 
 ARG GIT_SHA=unknown
 ARG GIT_DATE=unknown

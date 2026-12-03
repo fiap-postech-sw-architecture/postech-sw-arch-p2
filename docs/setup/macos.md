@@ -5,10 +5,10 @@
 Guia passo a passo para preparar uma máquina macOS do zero até rodar o projeto. Suporta tanto Apple Silicon (M1/M2/M3) quanto Intel. Tempo estimado: 30-60 min com download da rede.
 
 - **Fase 1** (~20 min): clone-ready -- Xcode CLT, Homebrew, GitHub CLI, runtime Docker.
-- **Fase 2** (~10 min): dev-ready -- uv, Python 3.14 (opcional, uv resolve).
+- **Fase 2** (~10 min): dev-ready -- uv, Python 3.15 (opcional, uv resolve).
 - **Fase 3** (opcional): Selenium para testes E2E.
 
-> Stack do projeto: Python 3.14 - FastAPI - SQLAlchemy 2 - PostgreSQL 16 - Alembic - uv - Docker Compose v2 - pytest - ruff - mypy.
+> Stack do projeto: Python 3.15 - FastAPI - SQLAlchemy 2 - PostgreSQL 16 - Alembic - uv - Docker Compose v2 - pytest - ruff - mypy.
 
 > Você não precisa instalar `make`, `bash`, ou `git` separadamente -- todos vêm com o Xcode Command Line Tools (CLT) ou já estão no sistema.
 
@@ -25,7 +25,7 @@ O Terminal padrão do macOS funciona. Se preferir uma alternativa: iTerm2, Warp,
 Quase tudo funciona igual. As diferenças relevantes:
 
 - Homebrew: prefixo `/opt/homebrew` em Apple Silicon, `/usr/local` em Intel.
-- Algumas imagens Docker só têm build amd64 -- no Apple Silicon roda em emulação Rosetta. Imagens deste projeto (Postgres, python:3.12-slim) são multi-arch, sem problema.
+- Algumas imagens Docker só têm build amd64 -- no Apple Silicon roda em emulação Rosetta. Imagens deste projeto (Postgres, python:3.15-slim) são multi-arch, sem problema.
 
 Os comandos abaixo funcionam em ambos. Quando o caminho de prefixo importar, eu menciono.
 
@@ -320,7 +320,7 @@ Tudo respondendo sem erro = pronto para a fase 2.
 uv é o gerenciador escolhido pelo projeto ([ADR-014](../arquitetura/adr/014-gerenciador-pacotes-uv.md)). Vantagens vs `pip + venv`:
 
 - Lock file determinístico (`uv.lock`) com hashes SHA-256.
-- Gerencia o próprio Python: `uv sync` baixa o Python 3.14 automaticamente.
+- Gerencia o próprio Python: `uv sync` baixa o Python 3.15 automaticamente.
 - 10-100x mais rápido que pip.
 - `uv run <cmd>` executa no venv sem `activate`.
 
@@ -346,13 +346,13 @@ uv --version
 
 ---
 
-## 6. Python 3.14 (opcional)
+## 6. Python 3.15 (opcional)
 
 ### Por que talvez você não precise
 
-`pyproject.toml` exige `requires-python = ">=3.12"`. Se você já instalou o `uv` (passo 5), `uv sync` baixa o Python 3.14 automaticamente em `~/.local/share/uv/python` -- você não precisa fazer nada. **Esta é a forma recomendada.**
+`pyproject.toml` exige `requires-python = ">=3.15"`. Se você já instalou o `uv` (passo 5), `uv sync` baixa o Python 3.15 automaticamente em `~/.local/share/uv/python` -- você não precisa fazer nada. **Esta é a forma recomendada.**
 
-Instale via brew **só se** quiser usar `python3.12` direto (fora do `uv run ...`).
+Instale via brew **só se** quiser usar `python3.15` direto (fora do `uv run ...`).
 
 ### Verificação via uv (recomendado)
 
@@ -362,18 +362,18 @@ Após rodar `uv sync` no projeto:
 uv python list --only-installed
 ```
 
-Deve listar uma instalação 3.12 baixada pelo uv.
+Deve listar uma instalação 3.15 baixada pelo uv.
 
 ### Instalação do sistema (opcional)
 
 ```bash
-brew install python@3.12
+brew install python@3.15
 ```
 
 Verifica:
 
 ```bash
-python3.12 --version
+python3.15 --version
 ```
 
 ---
@@ -491,7 +491,7 @@ Socket não encontrado. Veja a seção "Habilitar socket padrão" (Docker Deskto
 Específico de Colima. Confirme que `TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock` está exportado no shell. Reabra o terminal após editar o `~/.zshrc`.
 
 ### Imagens Docker amd64-only no Apple Silicon
-Algumas imagens não têm build arm64 e rodam em Rosetta (lentas). As do projeto (Postgres 16, python:3.12-slim) são multi-arch -- não deveria acontecer. Se tiver dúvida:
+Algumas imagens não têm build arm64 e rodam em Rosetta (lentas). As do projeto (Postgres 16, python:3.15-slim) são multi-arch -- não deveria acontecer. Se tiver dúvida:
 ```bash
 docker image inspect <imagem> --format '{{.Architecture}}'
 ```

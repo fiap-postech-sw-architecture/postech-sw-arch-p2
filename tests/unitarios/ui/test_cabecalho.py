@@ -28,7 +28,7 @@ if TYPE_CHECKING:
 # {"alg":"HS256","typ":"JWT"} + {"email":"a@b","papel":"admin"} sem padding.
 _HEADER_B64 = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
 _PAYLOAD_ADMIN_B64 = "eyJlbWFpbCI6ImFAYiIsInBhcGVsIjoiYWRtaW4ifQ"
-_JWT_ADMIN = f"{_HEADER_B64}.{_PAYLOAD_ADMIN_B64}.assinatura-fake"
+_JWT_ADMIN = f"{_HEADER_B64}.{_PAYLOAD_ADMIN_B64}.AAAA"
 
 
 def _instalar_api(

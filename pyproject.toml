@@ -2,10 +2,10 @@
 name = "pytstop"
 version = "0.2.0"
 description = "Sistema Integrado de Atendimento e Execucao de Servicos"
-# Alinhado ao runtime real (3.14: .python-version, Dockerfiles, CI e mypy
+# Alinhado ao runtime real (3.15: .python-version, Dockerfiles, CI e mypy
 # abaixo): manter >=3.12 fazia o resolver carregar wheels/markers de versoes
 # que nada no projeto executa.
-requires-python = ">=3.14"
+requires-python = ">=3.15"
 dependencies = [
     "fastapi>=0.141.1",
     "uvicorn[standard]>=0.52.1",
@@ -103,12 +103,12 @@ where = ["."]
 include = ["src*"]
 
 [tool.ruff]
-# Runtime e 3.14 (requires-python/mypy), mas o target do ruff fica em py313
+# Runtime e 3.15 (requires-python/mypy), mas o target do ruff fica em py313
 # DE PROPOSITO: com py314 o `ruff format` remove os parenteses de
 # `except (A, B):` (PEP 758), sintaxe que tooling externo ainda nao parseia --
 # SonarQube do scan de fechamento (ADR-011) e revisores automaticos a acusam
 # como SyntaxError. Manter py313 preserva `except (A, B):`, compativel com todo
-# o tooling, sem impacto no runtime 3.14.
+# o tooling, sem impacto no runtime 3.15.
 target-version = "py313"
 line-length = 88
 
@@ -358,7 +358,7 @@ forbidden_modules = [
 
 [tool.mypy]
 strict = true
-python_version = "3.14"
+python_version = "3.15"
 warn_return_any = true
 warn_unused_ignores = true
 
